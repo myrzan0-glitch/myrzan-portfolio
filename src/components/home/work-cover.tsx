@@ -53,7 +53,7 @@ export function WorkCover({ kind }: { kind: CoverKind }) {
             src="/work/bi-video-consultation/popup-card.webp"
             alt="BI Group booking pop-up with the Video call tab selected: name, phone, city, day and time"
             width={716}
-            height={1168}
+            height={1054}
             unoptimized
             className="absolute left-1/2 top-1/2 h-[84%] w-auto -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_24px_40px_rgba(0,0,0,0.16)]"
           />

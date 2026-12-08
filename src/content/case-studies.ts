@@ -980,7 +980,7 @@ export const caseStudies: CaseStudy[] = [
             label: "The BI Group consultation form with the Video call tab selected: name, phone, city, day and time",
             src: vc("popup-card.webp"),
             w: 716,
-            h: 1168,
+            h: 1054,
             note: "Booking a consultation on bi.group today.",
             zoom: "Book a consultation"
           }
