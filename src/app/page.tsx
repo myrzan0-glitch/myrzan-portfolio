@@ -41,11 +41,11 @@ const featured: { slug: string; client: string; year: string; title: string; sum
   {
     slug: "bi-video-consultation",
     client: "BI Group",
-    year: "2026",
-    title: "Turned a $500 experiment into a $100K sale and a funded product team",
-    summary: "Video consultations shipped in one week, with no engineers",
+    year: "2023",
+    title: "Turned a $500 pilot into a sales channel that brought 15% of winter online sales",
+    summary: "Video consultations shipped in one week, during a code freeze",
     cover: "video",
-    light: false
+    light: true
   }
 ]
 

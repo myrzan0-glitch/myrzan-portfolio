@@ -1,13 +1,13 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, Video } from "lucide-react"
 
 import { grid } from "@/components/home/grid"
 import { ThemeSwitch } from "@/components/home/theme-switch"
 import type { CaseStudy, Chapter, StoryCase as Study, Tone, Visual } from "@/content/case-studies"
 
-import { DeviceProvider, HeroStage, LayersStage, RowStage } from "./stages"
+import { CardStage, DesktopStage, DeviceProvider, HeroStage, LayersStage, RowStage } from "./stages"
 
 /**
  * Story case study: one claim per chapter. The text on the left argues a design decision and the
@@ -274,6 +274,54 @@ function VisualPanel({ visual, wide }: { visual: Visual; wide?: boolean }) {
           </div>
         </figure>
       )
+    case "tools":
+      return (
+        <figure role="img" aria-label={visual.description} className={diagram}>
+          <span className="home-label">{visual.label}</span>
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row">
+            {visual.steps.map((step, i) => (
+              <React.Fragment key={step.name}>
+                {i > 0 && (
+                  <span aria-hidden="true" className="self-center t-body1 text-[var(--home-faint)] max-sm:rotate-90">
+                    →
+                  </span>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col gap-3 rounded-xl bg-[var(--home-bg)] p-4">
+                  <div className="flex h-9 items-center">
+                    {step.button ? (
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#3951D7] px-2.5 py-1.5 text-[12px] font-medium leading-none text-white">
+                        <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                        {step.button}
+                      </span>
+                    ) : (
+                      step.logo && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={step.logo} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+                      )
+                    )}
+                  </div>
+                  <div>
+                    <b className="t-body2 block font-medium">{step.name}</b>
+                    <span className="t-label mt-1 block text-[var(--home-muted)]">{step.note}</span>
+                  </div>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+          <div className={facts}>
+            {visual.facts.map((f) => (
+              <span key={f}>{f}</span>
+            ))}
+          </div>
+        </figure>
+      )
+    case "card":
+      return (
+        <figure className="m-0">
+          <CardStage src={visual.src} w={visual.w} h={visual.h} label={visual.label} zoom={visual.zoom} />
+          <figcaption className={note}>{visual.note}</figcaption>
+        </figure>
+      )
     case "image":
       return (
         <figure className="m-0">
@@ -315,7 +363,11 @@ export function StoryCase({ study, next }: { study: Study; next: CaseStudy }) {
         </header>
 
         <div className={`${wrap} mt-10`}>
-          <HeroStage screens={story.heroScreens} label={story.heroLabel} />
+          {story.heroDesktop ? (
+            <DesktopStage screen={story.heroDesktop.screen} label={story.heroLabel} zoom={story.heroDesktop.label} />
+          ) : (
+            <HeroStage screens={story.heroScreens} label={story.heroLabel} />
+          )}
           <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-[1fr_2fr_1fr]">
             {story.role.map((r, i) => (
               <div key={r.label} className={`min-w-0 ${i === 1 ? "max-sm:order-last max-sm:col-span-2" : ""}`}>

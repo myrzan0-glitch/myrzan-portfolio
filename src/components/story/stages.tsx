@@ -4,10 +4,12 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { ZoomIn } from "lucide-react"
 
+import { MacBook } from "@/components/home/web-library"
+
 import type { LayerPart, RowPhone } from "./phone-scenes"
 
-/** A screen to open full size, with its caption. */
-export type Shot = { screen: string; label?: string }
+/** A screen to open full size, with its caption; desktop screens keep square corners. */
+export type Shot = { screen: string; label?: string; desktop?: boolean }
 
 /** The screens of a panel, full size and side by side. Closes with Close, Escape or a click outside. */
 function Lightbox({ shots, onClose }: { shots: Shot[]; onClose: () => void }) {
@@ -54,7 +56,11 @@ function Lightbox({ shots, onClose }: { shots: Shot[]; onClose: () => void }) {
               src={s.screen}
               alt={s.label ?? ""}
               data-screen
-              className="h-[calc(100%-30px)] max-h-[844px] w-auto shadow-[0_0_0_1px_var(--home-line),0_20px_50px_-20px_rgba(0,0,0,0.4)] [border-radius:11.8%/5.45%]"
+              className={
+                s.desktop
+                  ? "max-h-[calc(100%-30px)] w-auto max-w-[calc(100vw-32px)] rounded-[10px] object-contain shadow-[0_0_0_1px_var(--home-line),0_20px_50px_-20px_rgba(0,0,0,0.4)]"
+                  : "h-[calc(100%-30px)] max-h-[844px] w-auto shadow-[0_0_0_1px_var(--home-line),0_20px_50px_-20px_rgba(0,0,0,0.4)] [border-radius:11.8%/5.45%]"
+              }
             />
             {s.label && <figcaption className="home-label">{s.label}</figcaption>}
           </figure>
@@ -105,6 +111,42 @@ export function HeroStage({ screens, label }: { screens: Shot[]; label: string }
         ))}
       </div>
       <Zoom shots={screens} />
+    </div>
+  )
+}
+
+/** The hero for cases built for desktop web: one screen on a still MacBook, centred in the panel. */
+export function DesktopStage({ screen, label, zoom }: { screen: string; label: string; zoom?: string }) {
+  return (
+    <div role="img" aria-label={label} className={`${panel} flex aspect-[4/3] items-center justify-center sm:aspect-[2/1]`}>
+      <div className="w-[80%] sm:w-[58%]">
+        <MacBook>
+          {/* The Figma export as is: next/image would re-encode it and soften small UI text. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={screen} alt="" loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </MacBook>
+      </div>
+      <Zoom shots={[{ screen, label: zoom, desktop: true }]} />
+    </div>
+  )
+}
+
+/** One dialog or card at its own proportions, centred in the panel with a soft shadow. */
+export function CardStage({ src, w, h, label, zoom }: { src: string; w: number; h: number; label: string; zoom?: string }) {
+  return (
+    <div role="img" aria-label={label} className={`${panel} flex items-center justify-center px-6 py-10 sm:py-14`}>
+      {/* The Figma export as is: next/image would re-encode it and soften small UI text. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        width={w}
+        height={h}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full max-w-[300px] drop-shadow-[0_24px_40px_rgba(0,0,0,0.18)]"
+      />
+      <Zoom shots={[{ screen: src, label: zoom, desktop: true }]} />
     </div>
   )
 }

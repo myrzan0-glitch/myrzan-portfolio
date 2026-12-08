@@ -48,6 +48,8 @@ export type Story = {
   subtitle: string
   /** Three screens for the hero, left to right. */
   heroScreens: { screen: string; label: string }[]
+  /** A desktop screen on a MacBook in place of the phones, for cases built for desktop web. */
+  heroDesktop?: { screen: string; label: string }
   heroLabel: string
   role: { label: string; value: string }[]
   chapters: Chapter[]
@@ -130,11 +132,31 @@ export type Visual =
       answers: { name: string; status: string; tone: "ok" | "calc" | "no" }[]
       facts: string[]
     }
+  | {
+      kind: "tools"
+      label: string
+      /** Read aloud in place of the diagram. */
+      description: string
+      /** Left to right, joined by arrows: a tool's logo from /public/logos, or `button` for the site's own button. */
+      steps: { name: string; note: string; logo?: string; button?: string }[]
+      facts: string[]
+    }
+  | {
+      kind: "card"
+      label: string
+      /** A single dialog or card export with transparent corners, centred in the panel. */
+      src: string
+      w: number
+      h: number
+      note: string
+      zoom?: string
+    }
   | ({ kind: "image" } & CaseImage)
 
 const ozen = (name: string) => `/work/ozen-telegram-music/screens/${name}.webp`
 const bi = (name: string) => `/work/bi-mobile-search/screens/${name}.webp`
 const td = (name: string) => `/work/technodom-credit/screens/${name}.webp`
+const vc = (name: string) => `/work/bi-video-consultation/${name}`
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -800,79 +822,199 @@ export const caseStudies: CaseStudy[] = [
     }
   },
   {
+    kind: "story",
     slug: "bi-video-consultation",
     company: "BI Group · Growth experiment",
-    year: "2026",
-    title: "A one-week experiment that turned $500 into a $100K sale and a funded product team",
+    year: "2023",
+    title: "BI Group: a $500 pilot during a code freeze that opened a video sales channel",
     summary:
-      "The product team said video calls on the website would take too long to build. I proved the idea in one week with off-the-shelf tools and one sales manager. The first month closed a $100K sale, and the business put a team on it.",
-    meta: [
-      { label: "My role", value: "Designer: journey mapping, tool choice, flow and UI, results" },
-      { label: "Team", value: "PM, one sales manager" },
-      { label: "Timeline", value: "1 week to build, 1 month to measure" },
-      { label: "Stack", value: "Calendly, Microsoft Teams, bi.group" }
-    ],
-    outcomes: [
-      { value: "$100K", label: "first remote sale" },
-      { value: "$500", label: "total experiment cost" },
-      { value: "1 in 4", label: "video requests became a sale" },
-      { value: "0", label: "engineers needed" }
-    ],
+      "Astana winters kept buyers away from sales offices, and engineering was in a code freeze. I tested video consultations with Calendly, Teams and one sales manager. The first month closed a $100K sale, engineering built our own booking API, and the next winter 15% of online sales came through video.",
     hero: {
-      src: "/work/video-consult.webp",
-      alt: "The flow: a video call button on the BI Group site, Calendly booking, then a Microsoft Teams call",
-      w: 1600,
-      h: 750,
-      caption: "Site entry point → Calendly booking styled in BI Group’s brand → Microsoft Teams consultation."
+      src: vc("showcase.webp"),
+      alt: "The BI Group booking pop-up on a MacBook, with the Video call tab selected",
+      w: 1200,
+      h: 630
     },
-    sections: [
-      {
-        label: "Hypothesis",
-        title: "At −40°C, nobody wants to drive to a sales office",
-        body: [
-          "Astana winters reach −40°C. Buying an apartment at BI Group usually meant visiting a sales office, and phone calls rarely closed a deal. The hypothesis: if buyers could book a video consultation from the website, more of them would buy.",
-          "The product team declined to build it, estimating the development would take a long time. So it came to the PM and me as an experiment, with one rule: prove it without engineering."
-        ]
-      },
-      {
-        label: "Constraints",
-        title: "No engineers, one sales manager, existing tools only",
-        body: [
-          "The sales office lent us one manager for the experiment, and they already had a corporate Microsoft Teams account. That set the shape of the solution: we didn’t need to build calling, only a way for buyers to book it.",
-          "I compared booking tools and chose Calendly because it integrates with Teams out of the box, so every booking created a call link automatically."
-        ]
-      },
-      {
-        label: "Design",
-        title: "Two entry points and a booking flow that feels native",
-        body: [
-          "I mapped the in-person buying journey with sales to find the moments where buyers need to see something to trust it, then designed the remote flow around them. Video had to be easy to find without disrupting people who just wanted a phone call."
-        ],
-        points: [
-          "A “Request a video call” button in the site header",
-          "A video option added to the existing call-back form",
-          "Calendly’s booking pop-up restyled in BI Group’s colours, so it reads as part of the site",
-          "Bookings land in the sales manager’s Teams calendar with a call link"
-        ]
-      },
-      {
-        label: "Outcome",
-        title: "$100K from a $500 experiment",
-        body: [
-          "The PM and I launched it in one week and measured after a month. Four buyers requested a video call, and one of them bought an apartment for about 50 million KZT, roughly $100,000. The only cost was the sales manager’s monthly salary, 250,000 KZT or about $500.",
-          "That sale did what a slide deck couldn’t. The business and the product team saw the value, took video consultations into development and assigned a team to build it properly."
-        ]
-      },
-      {
-        label: "Reflection",
-        title: "What I’d do differently",
-        body: [
-          "Four requests is a small sample, and one sale proves potential, not a rate. With more time I would have run the pilot longer, tracked requests by entry point and compared it with phone-call conversion, so the product team could size the opportunity rather than just believe in it."
-        ]
-      }
-    ],
-    takeaway:
-      "When a team says an idea is too expensive to try, the fastest argument is a cheap version that works."
+    story: {
+      palette: "bi",
+      subtitle:
+        "At −40°C, buyers stopped coming to sales offices, and engineering couldn’t ship until the new year. A one-week pilot with off-the-shelf tools closed a $100K sale and got the real thing built.",
+      heroScreens: [],
+      heroDesktop: { screen: vc("popup.webp"), label: "Booking a consultation on bi.group today" },
+      heroLabel: "The BI Group booking pop-up on a MacBook: a Video call tab next to Callback, with name, phone, city, day and time",
+      role: [
+        { label: "Role", value: "Product designer · Dec 2023" },
+        {
+          label: "Contribution",
+          value:
+            "Proposed the pilot, chose the tools, mapped the buying journey with sales and designed the entry points. The PM ran the pilot with sales and the measurement."
+        },
+        { label: "Platform", value: "Desktop web · Calendly, Microsoft Teams" }
+      ],
+      chapters: [
+        {
+          title: "Every lead exists to get a buyer into the office",
+          body: [
+            "BI Group’s website has one main job: to connect a buyer with a sales manager, a “hunter”. Every lead, a callback or a sales office booking, exists to get the buyer into an office, where the deal is made.",
+            "In winter that breaks. Astana hits **−40°C**, people don’t make it to the office, and even booked visits don’t show up. The sales director wanted something that worked before the season was over."
+          ],
+          visual: {
+            kind: "attempts",
+            description:
+              "Two journeys. In summer, the site leads to a call, an office visit and a sale. In winter, the call happens but the office visit is skipped, and office bookings end in no-shows.",
+            groups: [
+              {
+                label: "Summer",
+                rows: [
+                  {
+                    lead: "Callback",
+                    steps: [{ text: "Site" }, { text: "Call with a hunter" }, { text: "Office visit" }, { text: "Sale", tone: "yes" }]
+                  }
+                ]
+              },
+              {
+                label: "Winter, −40°C",
+                rows: [
+                  {
+                    lead: "Callback",
+                    steps: [{ text: "Site" }, { text: "Call with a hunter" }, { text: "Visit skipped", tone: "no" }]
+                  },
+                  {
+                    lead: "Booking",
+                    steps: [{ text: "Site" }, { text: "Office booking" }, { text: "No-show", tone: "no" }]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          title: "A code freeze is a constraint, not a blocker",
+          body: [
+            "The proper solution was clear: an API that books time straight into the sales manager’s Microsoft Teams calendar. It was possible, but it was December, and engineering had a **code freeze**.",
+            "Waiting for January meant losing the very season the channel was for. So I proposed a pilot with no engineering: **Calendly**, because it connects to Teams out of the box, one sales manager and our PM. Every booking created a call link on its own."
+          ],
+          visual: {
+            kind: "attempts",
+            description:
+              "Two ways to the same call. The proper fix, our own booking API into the Teams calendar, was blocked by the code freeze. The pilot went through Calendly to a Teams call and was live in a week.",
+            groups: [
+              {
+                label: "The proper fix",
+                rows: [
+                  {
+                    lead: "Build",
+                    steps: [{ text: "Our booking API" }, { text: "Teams calendar" }, { text: "Code freeze", tone: "no" }]
+                  }
+                ]
+              },
+              {
+                label: "The pilot",
+                rows: [
+                  {
+                    lead: "Configure",
+                    steps: [{ text: "Calendly" }, { text: "Teams call link" }, { text: "Live in a week", tone: "yes" }]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          title: "A booking that feels like part of the site",
+          body: [
+            "I mapped the in-person buying journey with sales to find the moments where buyers need to see something to trust it, then designed the remote flow around them. Video had to be easy to find without getting in the way of people who just wanted a phone call.",
+            "There were two ways in: a **Video consultation** button in the site header, and a video option in the existing callback form. Calendly’s booking pop-up was restyled in BI Group’s colours, so it reads as part of the site, and every booking landed in the sales manager’s Teams calendar with a call link."
+          ],
+          visual: {
+            kind: "tools",
+            label: "The pilot, built from off-the-shelf tools",
+            description:
+              "The pilot flow: the Video consultation button on bi.group opens a Calendly booking pop-up in BI Group's colours, and the booking lands in the sales manager's Microsoft Teams calendar with a call link.",
+            steps: [
+              { name: "bi.group", note: "Header button or the callback form", button: "Video consultation" },
+              { name: "Calendly", note: "Booking pop-up in BI Group’s colours", logo: "/logos/calendly.svg" },
+              { name: "Microsoft Teams", note: "Call link in the sales manager’s calendar", logo: "/logos/microsoft-teams.svg" }
+            ],
+            facts: ["Set up in one week", "No engineering", "Desktop only"]
+          }
+        },
+        {
+          title: "Shown to a quarter of visitors, on purpose",
+          body: [
+            "The pilot ran on **desktop only**, from the home page header and the callback form, and only about a quarter of our visitors come from desktop. Calendly is a third-party service, and I didn’t want to show it to everyone and risk trust in the brand.",
+            "The goal wasn’t volume. It was to prove that someone would buy an apartment over video."
+          ],
+          visual: {
+            kind: "share",
+            label: "Who saw the pilot",
+            description:
+              "A bar: desktop visitors, about 25%, saw the pilot; the other 75%, on mobile, did not. It appeared in the home page header and the callback form.",
+            main: { label: "Desktop", value: 25 },
+            chips: [{ name: "Home page header", top: true }, { name: "Callback form", top: true }, { name: "Mobile: not shown" }],
+            facts: ["Third-party booking kept to a small audience", "Goal: one sale over video, not volume"]
+          }
+        },
+        {
+          title: "One sale did what a slide deck couldn’t",
+          body: [
+            "The PM and I launched in one week and measured after a month. Four buyers booked a video call, and one of them bought an apartment for about **50 million KZT, roughly $100,000**. The only cost was the sales manager’s monthly salary, 250,000 KZT or about $500.",
+            "That proved the channel. After the freeze, in the first quarter, engineering built our own booking API in place of Calendly."
+          ],
+          wide: true,
+          metrics: [
+            { value: "1 week", label: "to launch", note: "No engineers, during a code freeze" },
+            { value: "4", label: "video bookings", note: "First month, desktop only" },
+            { value: "$100K", label: "first sale over video", note: "An apartment for about 50M KZT" },
+            { value: "$500", label: "pilot cost", note: "One sales manager’s salary for a month" }
+          ]
+        },
+        {
+          title: "Video became a tab, not a detour",
+          body: [
+            "After the freeze, Calendly gave way to our own booking API. Video moved into the site’s own consultation form: **Video call** sits next to Callback, and the buyer picks a city, a day and a time from the sales managers’ real calendars.",
+            "With no third-party pop-up, the brand-trust risk that kept the pilot small was gone. This is how it looks on the site today."
+          ],
+          visual: {
+            kind: "card",
+            label: "The BI Group consultation form with the Video call tab selected: name, phone, city, day and time",
+            src: vc("popup-card.webp"),
+            w: 716,
+            h: 1054,
+            note: "Booking a consultation on bi.group today.",
+            zoom: "Book a consultation"
+          }
+        },
+        {
+          title: "The next winter, video was a real channel",
+          body: [
+            "From December 2024 to February 2025 we had **1,032 online sales**, against 300 the winter before, and **15% of them came through video consultations**.",
+            "Video wasn’t the only reason online sales grew, so I don’t claim the whole jump. What it shows is that the channel a $500 pilot opened carried 15% of online sales in the very season it was made for."
+          ],
+          wide: true,
+          metrics: [
+            {
+              value: "1,032",
+              label: "online sales, Dec 2024 – Feb 2025",
+              note: "Against 300 the winter before",
+              meter: { was: 29, now: 100 }
+            },
+            { value: "15%", label: "came through video consultations", note: "Booked through our own API", meter: { now: 15 } }
+          ]
+        },
+        {
+          title: "What I’d do differently",
+          body: [
+            "Four bookings is a small sample, and one sale proves potential, not a rate. The cheapest version that answers the question unlocks the real investment, but it should also leave data behind for sizing it."
+          ],
+          cards: [
+            { title: "Track every entry point", body: "Tag the header button and the callback form from day one, to see which one brings buyers." },
+            { title: "Compare with phone calls", body: "Measure video against phone-call conversion, so the team can size the channel rather than just believe in it." },
+            { title: "Run it longer", body: "Keep the pilot going through the whole winter, so one sale becomes a rate the business can plan with." }
+          ]
+        }
+      ]
+    }
   },
   {
     slug: "bi-match-prototype",
