@@ -115,25 +115,38 @@ export function HeroStage({ screens, label }: { screens: Shot[]; label: string }
   )
 }
 
-/**
- * A desktop screen on a still MacBook, centred in the panel, for cases built for desktop web.
- * `hero` sets the wide hero proportions; chapters use a 4:3 panel.
- */
-export function DesktopStage({ screen, label, zoom, hero }: { screen: string; label: string; zoom?: string; hero?: boolean }) {
+/** The hero for cases built for desktop web: one screen on a still MacBook, centred in the panel. */
+export function DesktopStage({ screen, label, zoom }: { screen: string; label: string; zoom?: string }) {
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className={`${panel} flex items-center justify-center ${hero ? "aspect-[4/3] sm:aspect-[2/1]" : "aspect-[4/3]"}`}
-    >
-      <div className={hero ? "w-[80%] sm:w-[58%]" : "w-[76%]"}>
+    <div role="img" aria-label={label} className={`${panel} flex aspect-[4/3] items-center justify-center sm:aspect-[2/1]`}>
+      <div className="w-[80%] sm:w-[58%]">
         <MacBook>
           {/* The Figma export as is: next/image would re-encode it and soften small UI text. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={screen} alt="" loading={hero ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+          <img src={screen} alt="" loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </MacBook>
       </div>
       <Zoom shots={[{ screen, label: zoom, desktop: true }]} />
+    </div>
+  )
+}
+
+/** One dialog or card at its own proportions, centred in the panel with a soft shadow. */
+export function CardStage({ src, w, h, label, zoom }: { src: string; w: number; h: number; label: string; zoom?: string }) {
+  return (
+    <div role="img" aria-label={label} className={`${panel} flex items-center justify-center px-6 py-10 sm:py-14`}>
+      {/* The Figma export as is: next/image would re-encode it and soften small UI text. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        width={w}
+        height={h}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full max-w-[300px] drop-shadow-[0_24px_40px_rgba(0,0,0,0.18)]"
+      />
+      <Zoom shots={[{ screen: src, label: zoom, desktop: true }]} />
     </div>
   )
 }

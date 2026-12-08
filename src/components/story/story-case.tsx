@@ -7,7 +7,7 @@ import { grid } from "@/components/home/grid"
 import { ThemeSwitch } from "@/components/home/theme-switch"
 import type { CaseStudy, Chapter, StoryCase as Study, Tone, Visual } from "@/content/case-studies"
 
-import { DesktopStage, DeviceProvider, HeroStage, LayersStage, RowStage } from "./stages"
+import { CardStage, DesktopStage, DeviceProvider, HeroStage, LayersStage, RowStage } from "./stages"
 
 /**
  * Story case study: one claim per chapter. The text on the left argues a design decision and the
@@ -274,10 +274,10 @@ function VisualPanel({ visual, wide }: { visual: Visual; wide?: boolean }) {
           </div>
         </figure>
       )
-    case "desktop":
+    case "card":
       return (
         <figure className="m-0">
-          <DesktopStage screen={visual.screen} label={visual.label} zoom={visual.zoom} />
+          <CardStage src={visual.src} w={visual.w} h={visual.h} label={visual.label} zoom={visual.zoom} />
           <figcaption className={note}>{visual.note}</figcaption>
         </figure>
       )
@@ -323,7 +323,7 @@ export function StoryCase({ study, next }: { study: Study; next: CaseStudy }) {
 
         <div className={`${wrap} mt-10`}>
           {story.heroDesktop ? (
-            <DesktopStage screen={story.heroDesktop.screen} label={story.heroLabel} zoom={story.heroDesktop.label} hero />
+            <DesktopStage screen={story.heroDesktop.screen} label={story.heroLabel} zoom={story.heroDesktop.label} />
           ) : (
             <HeroStage screens={story.heroScreens} label={story.heroLabel} />
           )}

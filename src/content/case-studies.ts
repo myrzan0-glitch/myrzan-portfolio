@@ -133,10 +133,12 @@ export type Visual =
       facts: string[]
     }
   | {
-      kind: "desktop"
+      kind: "card"
       label: string
-      /** A desktop screen export, shown on a MacBook. */
-      screen: string
+      /** A single dialog or card export with transparent corners, centred in the panel. */
+      src: string
+      w: number
+      h: number
       note: string
       zoom?: string
     }
@@ -820,7 +822,7 @@ export const caseStudies: CaseStudy[] = [
       "Astana winters kept buyers away from sales offices, and engineering was in a code freeze. I tested video consultations with Calendly, Teams and one sales manager. The first month closed a $100K sale, engineering built our own booking API, and the next winter 15% of online sales came through video.",
     hero: {
       src: vc("cover-mockup.webp"),
-      alt: "The BI Group site on a MacBook with the video consultation booking pop-up open",
+      alt: "The BI Group booking pop-up on a MacBook, with the Video call tab selected",
       w: 1200,
       h: 630
     },
@@ -829,8 +831,8 @@ export const caseStudies: CaseStudy[] = [
       subtitle:
         "At −40°C, buyers stopped coming to sales offices, and engineering couldn’t ship until the new year. A one-week pilot with off-the-shelf tools closed a $100K sale and got the real thing built.",
       heroScreens: [],
-      heroDesktop: { screen: vc("popup.webp"), label: "Video consultation booking on bi.group" },
-      heroLabel: "The BI Group site on a MacBook with the video consultation booking pop-up open",
+      heroDesktop: { screen: vc("popup.webp"), label: "Booking a consultation on bi.group today" },
+      heroLabel: "The BI Group booking pop-up on a MacBook: a Video call tab next to Callback, with name, phone, city, day and time",
       role: [
         { label: "Role", value: "Product designer · Dec 2023" },
         {
@@ -916,11 +918,27 @@ export const caseStudies: CaseStudy[] = [
             "There were two ways in: a **Video consultation** button in the site header, and a video option in the existing callback form. Calendly’s booking pop-up was restyled in BI Group’s colours, so it reads as part of the site, and every booking landed in the sales manager’s Teams calendar with a call link."
           ],
           visual: {
-            kind: "desktop",
-            label: "The video consultation booking pop-up on the BI Group site",
-            screen: vc("popup.webp"),
-            note: "The booking pop-up, restyled in BI Group’s colours.",
-            zoom: "Video consultation booking"
+            kind: "attempts",
+            description:
+              "The pilot flow. From the header button or the callback form, the buyer opens the Calendly pop-up in BI Group's colours, picks a time, and the booking lands in the sales manager's Teams calendar with a call link.",
+            groups: [
+              {
+                label: "Two ways in",
+                rows: [
+                  { lead: "Header", steps: [{ text: "Video consultation button" }] },
+                  { lead: "Form", steps: [{ text: "Callback form" }, { text: "Video option" }] }
+                ]
+              },
+              {
+                label: "One booking",
+                rows: [
+                  {
+                    lead: "Book",
+                    steps: [{ text: "Calendly, in BI colours" }, { text: "Teams calendar" }, { text: "Call link", tone: "yes" }]
+                  }
+                ]
+              }
+            ]
           }
         },
         {
@@ -954,9 +972,25 @@ export const caseStudies: CaseStudy[] = [
           ]
         },
         {
+          title: "Video became a tab, not a detour",
+          body: [
+            "After the freeze, Calendly gave way to our own booking API. Video moved into the site’s own consultation form: **Video call** sits next to Callback, and the buyer picks a city, a day and a time from the sales managers’ real calendars.",
+            "With no third-party pop-up, the brand-trust risk that kept the pilot small was gone. This is how it looks on the site today."
+          ],
+          visual: {
+            kind: "card",
+            label: "The BI Group consultation form with the Video call tab selected: name, phone, city, day and time",
+            src: vc("popup-card.webp"),
+            w: 716,
+            h: 1168,
+            note: "Booking a consultation on bi.group today.",
+            zoom: "Book a consultation"
+          }
+        },
+        {
           title: "The next winter, video was a real channel",
           body: [
-            "With our own booking API live, buyers booked video consultations straight into the sales managers’ calendars. From December 2024 to February 2025 we had **1,032 online sales**, against 300 the winter before, and **15% of them came through video consultations**.",
+            "From December 2024 to February 2025 we had **1,032 online sales**, against 300 the winter before, and **15% of them came through video consultations**.",
             "Video wasn’t the only reason online sales grew, so I don’t claim the whole jump. What it shows is that the channel a $500 pilot opened carried 15% of online sales in the very season it was made for."
           ],
           wide: true,
