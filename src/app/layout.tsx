@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { YandexMetrika } from "@/components/yandex-metrika"
 import { cn } from "@/lib/utils"
 import "./globals.css"
 
@@ -81,6 +82,7 @@ export default function RootLayout({
         </ThemeProvider>
         <SpeedInsights />
         <Analytics />
+        <YandexMetrika />
       </body>
     </html>
   )
