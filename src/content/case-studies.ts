@@ -133,6 +133,15 @@ export type Visual =
       facts: string[]
     }
   | {
+      kind: "tools"
+      label: string
+      /** Read aloud in place of the diagram. */
+      description: string
+      /** Left to right, joined by arrows: a tool's logo from /public/logos, or `button` for the site's own button. */
+      steps: { name: string; note: string; logo?: string; button?: string }[]
+      facts: string[]
+    }
+  | {
       kind: "card"
       label: string
       /** A single dialog or card export with transparent corners, centred in the panel. */
@@ -918,27 +927,16 @@ export const caseStudies: CaseStudy[] = [
             "There were two ways in: a **Video consultation** button in the site header, and a video option in the existing callback form. Calendly’s booking pop-up was restyled in BI Group’s colours, so it reads as part of the site, and every booking landed in the sales manager’s Teams calendar with a call link."
           ],
           visual: {
-            kind: "attempts",
+            kind: "tools",
+            label: "The pilot, built from off-the-shelf tools",
             description:
-              "The pilot flow. From the header button or the callback form, the buyer opens the Calendly pop-up in BI Group's colours, picks a time, and the booking lands in the sales manager's Teams calendar with a call link.",
-            groups: [
-              {
-                label: "Two ways in",
-                rows: [
-                  { lead: "Header", steps: [{ text: "Video consultation button" }] },
-                  { lead: "Form", steps: [{ text: "Callback form" }, { text: "Video option" }] }
-                ]
-              },
-              {
-                label: "One booking",
-                rows: [
-                  {
-                    lead: "Book",
-                    steps: [{ text: "Calendly, in BI colours" }, { text: "Teams calendar" }, { text: "Call link", tone: "yes" }]
-                  }
-                ]
-              }
-            ]
+              "The pilot flow: the Video consultation button on bi.group opens a Calendly booking pop-up in BI Group's colours, and the booking lands in the sales manager's Microsoft Teams calendar with a call link.",
+            steps: [
+              { name: "bi.group", note: "Header button or the callback form", button: "Video consultation" },
+              { name: "Calendly", note: "Booking pop-up in BI Group’s colours", logo: "/logos/calendly.svg" },
+              { name: "Microsoft Teams", note: "Call link in the sales manager’s calendar", logo: "/logos/microsoft-teams.svg" }
+            ],
+            facts: ["Set up in one week", "No engineering", "Desktop only"]
           }
         },
         {
