@@ -9,7 +9,7 @@ export function ThemeSwitch() {
   const [mounted, setMounted] = React.useState(false)
   React.useEffect(() => setMounted(true), [])
 
-  const isDark = !mounted || resolvedTheme !== "light"
+  const isDark = mounted && resolvedTheme === "dark"
 
   return (
     <button
