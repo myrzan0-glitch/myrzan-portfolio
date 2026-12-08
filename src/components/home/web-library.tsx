@@ -69,7 +69,7 @@ function useWidth(ref: React.RefObject<HTMLElement>) {
  * A MacBook Pro drawn in CSS: a black glass bezel, the screen, a glass highlight,
  * and the aluminium base with its thumb groove. Sizes are in percent so it scales with its width.
  */
-function MacBook({ children }: { children: React.ReactNode }) {
+export function MacBook({ children }: { children: React.ReactNode }) {
   return (
     <div className="mbp">
       <div className="mbp-lid">

@@ -4,10 +4,12 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { ZoomIn } from "lucide-react"
 
+import { MacBook } from "@/components/home/web-library"
+
 import type { LayerPart, RowPhone } from "./phone-scenes"
 
-/** A screen to open full size, with its caption. */
-export type Shot = { screen: string; label?: string }
+/** A screen to open full size, with its caption; desktop screens keep square corners. */
+export type Shot = { screen: string; label?: string; desktop?: boolean }
 
 /** The screens of a panel, full size and side by side. Closes with Close, Escape or a click outside. */
 function Lightbox({ shots, onClose }: { shots: Shot[]; onClose: () => void }) {
@@ -54,7 +56,11 @@ function Lightbox({ shots, onClose }: { shots: Shot[]; onClose: () => void }) {
               src={s.screen}
               alt={s.label ?? ""}
               data-screen
-              className="h-[calc(100%-30px)] max-h-[844px] w-auto shadow-[0_0_0_1px_var(--home-line),0_20px_50px_-20px_rgba(0,0,0,0.4)] [border-radius:11.8%/5.45%]"
+              className={
+                s.desktop
+                  ? "max-h-[calc(100%-30px)] w-auto max-w-[calc(100vw-32px)] rounded-[10px] object-contain shadow-[0_0_0_1px_var(--home-line),0_20px_50px_-20px_rgba(0,0,0,0.4)]"
+                  : "h-[calc(100%-30px)] max-h-[844px] w-auto shadow-[0_0_0_1px_var(--home-line),0_20px_50px_-20px_rgba(0,0,0,0.4)] [border-radius:11.8%/5.45%]"
+              }
             />
             {s.label && <figcaption className="home-label">{s.label}</figcaption>}
           </figure>
@@ -105,6 +111,29 @@ export function HeroStage({ screens, label }: { screens: Shot[]; label: string }
         ))}
       </div>
       <Zoom shots={screens} />
+    </div>
+  )
+}
+
+/**
+ * A desktop screen on a still MacBook, centred in the panel, for cases built for desktop web.
+ * `hero` sets the wide hero proportions; chapters use a 4:3 panel.
+ */
+export function DesktopStage({ screen, label, zoom, hero }: { screen: string; label: string; zoom?: string; hero?: boolean }) {
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      className={`${panel} flex items-center justify-center ${hero ? "aspect-[4/3] sm:aspect-[2/1]" : "aspect-[4/3]"}`}
+    >
+      <div className={hero ? "w-[80%] sm:w-[58%]" : "w-[76%]"}>
+        <MacBook>
+          {/* The Figma export as is: next/image would re-encode it and soften small UI text. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={screen} alt="" loading={hero ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+        </MacBook>
+      </div>
+      <Zoom shots={[{ screen, label: zoom, desktop: true }]} />
     </div>
   )
 }
