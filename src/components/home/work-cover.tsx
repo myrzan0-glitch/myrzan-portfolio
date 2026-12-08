@@ -2,7 +2,7 @@ import Image from "next/image"
 
 /**
  * Home page covers for the selected case studies: a still mockup of each case's real screens on
- * the phone the case uses; the video consultation keeps its original banner. No motion.
+ * the device the case uses: phones, or a MacBook for the desktop video consultation. No motion.
  */
 
 export type CoverKind = "bi" | "ozen" | "technodom" | "video"
@@ -46,15 +46,14 @@ export function WorkCover({ kind }: { kind: CoverKind }) {
         </div>
       )
     case "video":
-      // The original banner, as a still: the site's button, Calendly, then the Teams meeting.
       return (
-        <div className="cover" style={{ background: "#1e1e1e" }}>
+        <div className="cover" style={{ background: "#ececee" }}>
           <Image
-            src="/work/video-consult.webp"
-            alt="Video consultation flow from the BI Group site to Calendly to a booked Teams call"
+            src="/work/bi-video-consultation/cover-mockup.webp"
+            alt="BI Group consultation pop-up with the Video call tab selected, on a MacBook"
             fill
-            sizes="(max-width: 640px) 100vw, 580px"
-            className="object-contain"
+            unoptimized
+            className="object-cover"
           />
         </div>
       )

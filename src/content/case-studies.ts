@@ -821,7 +821,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Astana winters kept buyers away from sales offices, and engineering was in a code freeze. I tested video consultations with Calendly, Teams and one sales manager. The first month closed a $100K sale, engineering built our own booking API, and the next winter 15% of online sales came through video.",
     hero: {
-      src: vc("cover-mockup.webp"),
+      src: vc("showcase.webp"),
       alt: "The BI Group booking pop-up on a MacBook, with the Video call tab selected",
       w: 1200,
       h: 630

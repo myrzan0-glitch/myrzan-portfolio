@@ -45,7 +45,7 @@ const featured: { slug: string; client: string; year: string; title: string; sum
     title: "Turned a $500 pilot into a sales channel that brought 15% of winter online sales",
     summary: "Video consultations shipped in one week, during a code freeze",
     cover: "video",
-    light: false
+    light: true
   }
 ]
 
