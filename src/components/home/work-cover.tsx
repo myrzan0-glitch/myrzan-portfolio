@@ -2,7 +2,7 @@ import Image from "next/image"
 
 /**
  * Home page covers for the selected case studies: a still mockup of each case's real screens on
- * the device the case uses: phones, or a MacBook for the desktop video consultation. No motion.
+ * the phone the case uses, or the booking pop-up on its own for the video consultation. No motion.
  */
 
 export type CoverKind = "bi" | "ozen" | "technodom" | "video"
@@ -46,14 +46,16 @@ export function WorkCover({ kind }: { kind: CoverKind }) {
         </div>
       )
     case "video":
+      // The booking pop-up on its own, centred: the card is the product, not the page behind it.
       return (
         <div className="cover" style={{ background: "#ececee" }}>
           <Image
-            src="/work/bi-video-consultation/cover-mockup.webp"
-            alt="BI Group consultation pop-up with the Video call tab selected, on a MacBook"
-            fill
+            src="/work/bi-video-consultation/popup-card.webp"
+            alt="BI Group booking pop-up with the Video call tab selected: name, phone, city, day and time"
+            width={716}
+            height={1168}
             unoptimized
-            className="object-cover"
+            className="absolute left-1/2 top-1/2 h-[84%] w-auto -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_24px_40px_rgba(0,0,0,0.16)]"
           />
         </div>
       )
